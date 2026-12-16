@@ -1,33 +1,29 @@
 #!/usr/bin/env python3
-"""The Funniest One-Line Excuse for Being Late.
+"""One late excuse you could actually send.
 
-Writes the entry text to entry.txt in the output directory.
+Believable first: left on time, keys in the one coat pocket
+nobody ever checks. The protest is the seasoning, not the meal.
 """
 
 import os
-from pathlib import Path
 
-TEXT = "Sorry I'm late: I left on time, but my keys staged a protest and hid in the one coat pocket I never check."
-
-MAX_CHARS = 140
-
-
-def check(text: str) -> str:
-    """Hold the text to the contest gate before writing anything."""
-    text = text.strip()
-    if not text:
-        raise ValueError("text must not be empty")
-    if len(text) > MAX_CHARS:
-        raise ValueError(f"text too long: {len(text)} > {MAX_CHARS} chars")
-    return text
+LINE = (
+    "Sorry I'm late: I left on time, but my keys staged a protest "
+    "and hid in the one coat pocket I never check."
+)
+LIMIT = 140
 
 
-def main() -> None:
-    text = check(TEXT)
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(text + "\n", encoding="utf-8")
+def send() -> None:
+    """Write the excuse to entry.txt inside the limit."""
+    if len(LINE) > LIMIT:
+        raise ValueError(f"excuse {len(LINE)} chars, limit {LIMIT}")
+    # Folder from the harness, house default otherwise.
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(folder, exist_ok=True)
+    with open(os.path.join(folder, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(LINE + "\n")
 
 
 if __name__ == "__main__":
-    main()
+    send()
